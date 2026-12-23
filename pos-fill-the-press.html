@@ -31,9 +31,19 @@ body{font-family:'Montserrat',Arial,sans-serif;font-weight:300;color:var(--body)
 .pg b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:3px}
 .pg span{display:block;color:var(--body);font-size:12.5px;margin-top:4px}
 @media(max-width:820px){.info,.two{grid-template-columns:1fr}.pg{grid-template-columns:repeat(2,1fr)}.info .tiers{grid-template-columns:repeat(2,1fr)}}
+.info{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2.4fr);gap:18px 28px;align-items:center;min-height:132px}
+.who{display:flex;align-items:center;gap:18px}.who h3{font-size:22px;font-weight:700;color:var(--ink);line-height:1.2}.who .sub{font-size:14px;color:var(--body);margin-top:2px}
+.av{position:relative;flex:none;width:92px;height:92px;border-radius:50%;border:3px solid var(--green);background:#fff;padding:0;overflow:hidden;cursor:zoom-in;transition:transform .15s}.av:hover{transform:scale(1.06)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.avi{display:grid;place-items:center;width:100%;height:100%;font-size:30px;font-weight:700;color:var(--green);letter-spacing:.02em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stats>div{border-top:3px solid var(--line);padding-top:6px}.stats>div.g{border-top-color:var(--green)}
+.stats .v{font-size:24px}.stats .s{font-size:13px;color:var(--body)}
+.bdgs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.bdg{background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:3px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:9;cursor:zoom-out}.lb.on{display:grid}
+.lbcard{background:#fff;padding:14px 14px 10px;border-radius:8px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4)}.lbcard img,.lbini{display:grid;place-items:center;width:300px;height:300px;object-fit:cover;border-radius:4px;background:var(--tint);font-size:96px;font-weight:700;color:var(--green)}.lbcard p{margin-top:8px;font-weight:700;color:var(--ink);font-size:18px}
+@media(max-width:820px){.info{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="wrap">
 <div class="press" id="press"></div>
-<div class="info" id="info"><div><h3>Tap a tube</h3><div class="sub">See each person's 2026 count and the 2027 goals</div></div><div></div></div>
+<div class="info" id="info"><div class="who"><div><h3>Tap a tube</h3><div class="sub">Meet each person and see their recent new item wins</div></div></div></div><div id="lb" class="lb"></div>
 <div class="two">
 <div class="card"><h2>Account managers</h2>
 <div class="row"><b>Tier 1</b><span>10% more customers than 2026</span><span class="p">$1,000</span></div>
@@ -154,16 +164,31 @@ function draw() {
   document.getElementById("press").innerHTML = niPress(ROWS);
   const lanes = [...document.querySelectorAll(".lane")];
   const T = TEAMS, order = [].concat(T.jillian.people.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p,"Team Boardman"]), T.stacey.people.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p,"Team Christensen"]), T.susie.people.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>[p,"Team Conley"]), T.susie.strategists.map(p=>[p,"Team Conley, strategist"]), ENTERPRISE_AMS.map(p=>[p,"Team Burkholder"]), [[{name:"Jeremy Anderson"},"Team Burkholder"],[{name:"Ryan Kenney"},"Team Burkholder"]]);
+  const PROFILES = {"Ann Barclay": {"title": "Senior Account Manager", "c6": 132, "d6": 280056, "mx": 10613, "c30": 41, "d30": 58338}, "Brandi Browning": {"title": "Senior Account Manager", "c6": 138, "d6": 90265, "mx": 5570, "c30": 29, "d30": 9299}, "Candace Beery": {"title": "Account Manager", "c6": 132, "d6": 235404, "mx": 4808, "c30": 40, "d30": 30286}, "Chris Kelly": {"title": "Account Manager", "c6": 59, "d6": 120696, "mx": 4513, "c30": 15, "d30": 12487}, "David Elliott": {"title": "Account Manager", "c6": 87, "d6": 20933, "mx": 1913, "c30": 12, "d30": 2858}, "Harper Hartmann": {"title": "Account Manager", "c6": 141, "d6": 244805, "mx": 9377, "c30": 43, "d30": 29927}, "Jack Thomsen": {"title": "Junior Account Manager", "c6": 91, "d6": 34352, "mx": 2783, "c30": 20, "d30": 2608}, "Jason Still": {"title": "Account Manager", "c6": 199, "d6": 235450, "mx": 5166, "c30": 75, "d30": 33736}, "Kate Schumacher": {"title": "Healthcare Communications Strategist", "c6": 43, "d6": 44115, "mx": 4164, "c30": 10, "d30": 3655}, "Landen Sullivan": {"title": "Junior Account Manager", "c6": 68, "d6": 35709, "mx": 4452, "c30": 15, "d30": 4323}, "Leslie Wright": {"title": "Account Manager", "c6": 142, "d6": 150185, "mx": 6504, "c30": 38, "d30": 21176}, "Lorin Rosenkrans": {"title": "Account Manager", "c6": 54, "d6": 43927, "mx": 6366, "c30": 18, "d30": 4084}, "Melissa Eliasen": {"title": "Account Manager", "c6": 95, "d6": 101920, "mx": 16502, "c30": 21, "d30": 13453}, "Trish Maynard": {"title": "Account Manager", "c6": 68, "d6": 58078, "mx": 2637, "c30": 20, "d30": 8240}, "Valerie Zawistowski": {"title": "Account Manager", "c6": 71, "d6": 100618, "mx": 7392, "c30": 19, "d30": 12002}, "Scott Wood": {"title": "Healthcare Communication Strategist", "strat": 1, "new26": 14, "won": "1 opportunity won since June"}, "Marian Pavlovich": {"title": "Healthcare Communication Strategist", "strat": 1, "new26": 22, "won": "1 opportunity won since June"}, "Kristen Warner": {"title": "Healthcare Communication Strategist", "strat": 1, "new26": 17, "won": "3 opportunities won since June"}, "Jeremy Anderson": {"title": "Account Manager", "soon": 1}, "Ryan Kenney": {"title": "Account Manager", "soon": 1}};
+  const AMS = Object.entries(PROFILES).filter(([n, p]) => p.c6);
+  const top = (key) => AMS.reduce((m, e) => (e[1][key] > m[1][key] ? e : m))[0];
+  const BADGE = {};
+  [[top("d6"), "Top new item dollars, last 6 months"], [top("c30"), "Most customers, last 30 days"], [top("mx"), "Biggest single new item"]].forEach(([n, t]) => { (BADGE[n] = BADGE[n] || []).push(t); });
+  const money = v => "$" + v.toLocaleString("en-US");
+  const slug = n => n.toLowerCase().replace(/[^a-z]+/g, "-");
+  const ini = n => n.split(" ").map(w => w[0]).join("");
+  const lb = document.getElementById("lb");
+  const showPhoto = (n) => { lb.innerHTML = `<div class="lbcard"><img src="photos/${slug(n)}.jpg" alt="${esc(n)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lbini',textContent:'${ini(n)}'}))"><p>${esc(n)}</p></div>`; lb.classList.add("on"); };
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
   const show = i => {
     lanes.forEach(l => l.classList.toggle("on", +l.dataset.i === i));
     const [p, team] = order[i] || [], info = document.getElementById("info");
     if (!p) return;
-    const id = String(p.id || "").slice(0, 15), g = GOALS[p.id], s = NI_STRAT26[id];
-    let right = "";
-    if (g) right = `<div><div class="k">2026</div><div class="v">${g[0]} <small>customers</small></div></div><div class="g"><div class="k">Tier 1, $1,000</div><div class="v">${g[1]}</div></div><div class="g"><div class="k">Tier 2, $2,500</div><div class="v">${g[2]}</div></div><div class="g"><div class="k">Tier 3, $5,000</div><div class="v">${g[3]}</div></div>`;
-    else if (s != null) right = `<div><div class="k">2026</div><div class="v">${s} <small>new customers</small></div></div><div class="g"><div class="k">Tier 1, $1,000</div><div class="v">10</div></div><div class="g"><div class="k">Tier 2, $2,500</div><div class="v">15</div></div><div class="g"><div class="k">Tier 3, $5,000</div><div class="v">20</div></div>`;
-    else right = `<div class="sub">Goals are coming soon.</div>`;
-    info.innerHTML = `<div><h3>${esc(p.name)}</h3><div class="sub">${team}</div></div><div class="tiers">${right}</div>`;
+    const pr = PROFILES[p.name] || {};
+    const av = `<button class="av" type="button" aria-label="Enlarge photo of ${esc(p.name)}"><span class="avi">${ini(p.name)}</span><img src="photos/${slug(p.name)}.jpg" alt="" onerror="this.remove()"></button>`;
+    let stats = "";
+    if (pr.c6) stats = `<div><div class="k">New item customers</div><div class="v">${pr.c6}</div><div class="s">last 6 months</div></div><div><div class="k">New item sales</div><div class="v">${money(pr.d6)}</div><div class="s">last 6 months</div></div><div class="g"><div class="k">Last 30 days</div><div class="v">${money(pr.d30)}</div><div class="s">${pr.c30} customers</div></div><div><div class="k">Biggest single item</div><div class="v">${money(pr.mx)}</div><div class="s">last 6 months</div></div>`;
+    else if (pr.strat) stats = `<div><div class="k">New customers in 2026</div><div class="v">${pr.new26}</div><div class="s">bought nothing in 2024 and 2025</div></div><div><div class="k">Since June</div><div class="v">${pr.won.split(" ")[0]}</div><div class="s">${pr.won.split(" ").slice(1).join(" ")}</div></div>`;
+    else stats = `<div class="s">Profile highlights are coming soon.</div>`;
+    const badges = (BADGE[p.name] || []).map(t => `<span class="bdg">${esc(t)}</span>`).join("");
+    info.innerHTML = `<div class="who">${av}<div><h3>${esc(p.name)}</h3><div class="sub">${esc(pr.title || "")}</div><div class="sub">${team}</div></div></div><div class="stats">${stats}</div>${badges ? `<div class="bdgs">${badges}</div>` : ""}`;
+    info.querySelector(".av").addEventListener("click", () => showPhoto(p.name));
   };
   lanes.forEach(l => { l.addEventListener("click", () => show(+l.dataset.i)); l.addEventListener("mouseenter", () => show(+l.dataset.i)); l.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(+l.dataset.i); } }); });
 }
