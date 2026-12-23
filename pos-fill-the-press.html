@@ -87,7 +87,7 @@ function niLevel(r) {
   return 1;
 }
 function niPress(rows) {
-  const slot = 92, GAP = 44, LP = 130, x0 = 270 + LP, tw = 50, ty = 162, th = 250, H = 606, meId = me ? String(me.id).slice(0, 15) : "";
+  const slot = 104, GAP = 50, LP = 130, x0 = 270 + LP, tw = 50, ty = 162, th = 250, H = 606, meId = me ? String(me.id).slice(0, 15) : "";
   const k15 = id => String(id).slice(0, 15), last = n => String(n).split(" ").pop().toUpperCase();
   const mem = (p, strat) => { const r = rows.find(x => k15(x.id) === k15(p.id)); return strat ? { id: k15(p.id), name: p.name, strat: true, cur: NI_STRAT26[k15(p.id)] || 0, g10: 10, g15: 15, g20: 20 } : !r ? { id: k15(p.id), name: p.name, blank: true } : r; };
   const byName = (a, b) => a.name.localeCompare(b.name);
@@ -124,7 +124,7 @@ function niPress(rows) {
   const rings = (cx, cy, r0, n, step, col, op) => Array.from({ length: n }, (_, k) => `<circle cx="${cx}" cy="${cy}" r="${r0 - k * step}" fill="none" stroke="${col}" stroke-opacity="${op}"/>`).join("");
   const tiers = [["Tier 3", 1], ["Tier 2", .85], ["Tier 1", .70]];
   const scale = tiers.map(([l, t], k) => { const y = ty + th - th * t; return `<text x="${x0 - 10}" y="${y + 7}" text-anchor="end" font-size="20" font-weight="700" fill="#ffd75e">${l}</text>`; }).join("");
-  const prizes = [["$5,000", 1], ["$2,500", .85], ["$1,000", .70]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${LP - 14}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${LP - 14}" y="${ty - 18}" text-anchor="end" font-size="13" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
+  const prizes = [["$5,000", 1], ["$2,500", .85], ["$1,000", .70]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${u1L - 8}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${u1L - 8}" y="${ty - 30}" text-anchor="end" font-size="14" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
   const vents = (x, n) => Array.from({ length: n }, (_, k) => `<rect x="${x + k * 12}" y="100" width="7" height="26" rx="2" fill="#14181a"/>`).join("");
   const unitSvg = units.map((u, gi) => `<rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="358" rx="12" fill="url(#niBody)"/><rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="4" rx="2" fill="#8a9296" fill-opacity=".6"/><rect x="${u.uL}" y="150" width="${u.uR - u.uL}" height="2" fill="#15191b"/><rect x="${u.uL}" y="420" width="${u.uR - u.uL}" height="42" fill="#1e2326"/><rect x="${u.uL}" y="452" width="${u.uR - u.uL}" height="10" fill="url(#niHazard)" fill-opacity=".85"/><text x="${gi === 0 ? (u.uL + u.uR) / 2 : u.uL + 16}" y="132" text-anchor="${gi === 0 ? "middle" : "start"}" font-size="15" font-weight="700" fill="#cfd4d6" letter-spacing="3">${esc(u.title)}</text>` + (gi > 0 ? (() => { const cc = (units[gi - 1].uR + u.uL) / 2; return `<rect x="${cc - 10}" y="150" width="20" height="260" fill="#23282b"/><rect x="${cc - 14}" y="170" width="28" height="8" fill="#6a7175"/><rect x="${cc - 14}" y="380" width="28" height="8" fill="#6a7175"/>`; })() : "")).join("");
   const feet = units.flatMap(u => [u.uL + 36, u.uR - 106]).map(x => `<rect x="${x}" y="462" width="70" height="34" fill="#23282b"/><rect x="${x - 4}" y="490" width="78" height="6" rx="2" fill="#6a7175"/>`).join("");
