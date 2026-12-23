@@ -56,13 +56,13 @@ body{font-family:'Montserrat',Arial,sans-serif;font-weight:300;color:var(--body)
 <div class="two">
 <div class="card"><h2>Account managers</h2>
 <div class="row"><b>Tier 1</b><span>10% more customers than 2026</span><span class="p">$1,000</span></div>
-<div class="row"><b>Tier 2</b><span>15% more customers than 2026</span><span class="p">$2,500</span></div>
-<div class="row"><b>Tier 3</b><span>20% more customers than 2026</span><span class="p">$5,000</span></div>
+<div class="row"><b>Tier 2</b><span>15% more customers than 2026</span><span class="p">$2,000</span></div>
+<div class="row"><b>Tier 3</b><span>20% more customers than 2026</span><span class="p">$3,000</span></div>
 <p class="fine">A customer counts once, in the month its billed new items reach $100.</p></div>
 <div class="card"><h2>Strategists</h2>
 <div class="row"><b>Tier 1</b><span>10 new customers over $1,000 each</span><span class="p">$1,000</span></div>
-<div class="row"><b>Tier 2</b><span>15 new customers over $1,000 each</span><span class="p">$2,500</span></div>
-<div class="row"><b>Tier 3</b><span>20 new customers over $1,000 each</span><span class="p">$5,000</span></div>
+<div class="row"><b>Tier 2</b><span>15 new customers over $1,000 each</span><span class="p">$2,000</span></div>
+<div class="row"><b>Tier 3</b><span>20 new customers over $1,000 each</span><span class="p">$3,000</span></div>
 <p class="fine">New means nothing bought in 2025 and 2026, first billed order in 2027.</p></div></div>
 <div class="prizes"><h2>Monthly prizes, January to June</h2>
 <div class="pg"><div><b>January</b>1st Breville Bambino Plus espresso machine<span>2nd Breville Bambino espresso machine</span></div><div><b>February</b>1st Hotel night and dinner<span>2nd Dinner out</span></div><div><b>March</b>1st Bose QuietComfort Ultra headphones<span>2nd Bose SoundLink Plus speaker</span></div><div><b>April</b>1st Garmin R10 launch monitor<span>2nd Garmin S44 watch</span></div><div><b>May</b>1st Blackstone 36 inch griddle<span>2nd Blackstone 22 inch griddle</span></div><div><b>June</b>1st YETI Tundra Haul cooler<span>2nd YETI Roadie 24 cooler</span></div></div>
@@ -125,7 +125,7 @@ function niPress(rows) {
   const rings = (cx, cy, r0, n, step, col, op) => Array.from({ length: n }, (_, k) => `<circle cx="${cx}" cy="${cy}" r="${r0 - k * step}" fill="none" stroke="${col}" stroke-opacity="${op}"/>`).join("");
   const tiers = [["Tier 3", 1], ["Tier 2", .85], ["Tier 1", .70]];
   const scale = tiers.map(([l, t], k) => { const y = ty + th - th * t; return `<text x="${x0 - 10}" y="${y + 7}" text-anchor="end" font-size="20" font-weight="700" fill="#ffd75e">${l}</text>`; }).join("");
-  const prizes = [["$5,000", 1], ["$2,500", .85], ["$1,000", .70]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${u1L - 8}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${u1L - 8}" y="${ty - 30}" text-anchor="end" font-size="14" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
+  const prizes = [["$3,000", 1], ["$2,000", .85], ["$1,000", .70]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${u1L - 8}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${u1L - 8}" y="${ty - 30}" text-anchor="end" font-size="14" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
   const vents = (x, n) => Array.from({ length: n }, (_, k) => `<rect x="${x + k * 12}" y="100" width="7" height="26" rx="2" fill="#14181a"/>`).join("");
   const unitSvg = units.map((u, gi) => `<rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="358" rx="12" fill="url(#niBody)"/><rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="4" rx="2" fill="#8a9296" fill-opacity=".6"/><rect x="${u.uL}" y="150" width="${u.uR - u.uL}" height="2" fill="#15191b"/><rect x="${u.uL}" y="420" width="${u.uR - u.uL}" height="42" fill="#1e2326"/><rect x="${u.uL}" y="452" width="${u.uR - u.uL}" height="10" fill="url(#niHazard)" fill-opacity=".85"/><text x="${gi === 0 ? (u.uL + u.uR) / 2 : u.uL + 16}" y="132" text-anchor="${gi === 0 ? "middle" : "start"}" font-size="15" font-weight="700" fill="#cfd4d6" letter-spacing="3">${esc(u.title)}</text>` + (gi > 0 ? (() => { const cc = (units[gi - 1].uR + u.uL) / 2; return `<rect x="${cc - 10}" y="150" width="20" height="260" fill="#23282b"/><rect x="${cc - 14}" y="170" width="28" height="8" fill="#6a7175"/><rect x="${cc - 14}" y="380" width="28" height="8" fill="#6a7175"/>`; })() : "")).join("");
   const feet = units.flatMap(u => [u.uL + 36, u.uR - 106]).map(x => `<rect x="${x}" y="462" width="70" height="34" fill="#23282b"/><rect x="${x - 4}" y="490" width="78" height="6" rx="2" fill="#6a7175"/>`).join("");
