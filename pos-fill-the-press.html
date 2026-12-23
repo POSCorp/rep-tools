@@ -87,7 +87,7 @@ function niLevel(r) {
   return 1;
 }
 function niPress(rows) {
-  const slot = 116, GAP = 52, LP = 70, x0 = 270 + LP, tw = 50, ty = 162, th = 250, H = 606, meId = me ? String(me.id).slice(0, 15) : "";
+  const slot = 100, GAP = 46, LP = 70, x0 = 270 + LP, tw = 50, ty = 162, th = 250, H = 726, meId = me ? String(me.id).slice(0, 15) : "";
   const k15 = id => String(id).slice(0, 15), last = n => String(n).split(" ").pop().toUpperCase();
   const mem = (p, strat) => { const r = rows.find(x => k15(x.id) === k15(p.id)); return strat ? { id: k15(p.id), name: p.name, strat: true, cur: NI_STRAT26[k15(p.id)] || 0, g10: 10, g15: 15, g20: 20 } : !r ? { id: k15(p.id), name: p.name, blank: true } : r; };
   const byName = (a, b) => a.name.localeCompare(b.name);
@@ -116,8 +116,7 @@ function niPress(rows) {
       <rect x="${sx + slot - 9}" y="${ty + 70}" width="3" height="46" rx="1.5" fill="#9aa1a5"/>
       <circle cx="${sx + 9}" cy="${ty - 14}" r="1.6" fill="#8a9296"/><circle cx="${sx + slot - 9}" cy="${ty - 14}" r="1.6" fill="#8a9296"/><circle cx="${sx + 9}" cy="${ty + th + 34}" r="1.6" fill="#8a9296"/><circle cx="${sx + slot - 9}" cy="${ty + th + 34}" r="1.6" fill="#8a9296"/>
       <text x="${cx}" y="${ty + th + 28}" text-anchor="middle" font-size="21" font-weight="700" fill="${done ? "#ffd75e" : "#fff"}">${r.blank || r.strat ? "" : r.cur >= r.g20 ? "Tier 3" : r.cur >= r.g15 ? "Tier 2" : r.cur >= r.g10 ? "Tier 1" : ""}</text>
-      <text x="${cx}" y="540" text-anchor="middle" font-size="29" font-weight="700" fill="#1b1f21">${esc(parts[0])}</text>${parts.length > 1 ? `<text x="${cx}" y="568" text-anchor="middle" font-size="22" fill="#3a3d3f"${parts.slice(1).join(" ").length > 8 ? ` textLength="${slot - 6}" lengthAdjust="spacingAndGlyphs"` : ""}>${esc(parts.slice(1).join(" "))}</text>` : ""}
-      ${r.strat ? `<text x="${cx}" y="592" text-anchor="middle" font-size="18" fill="#747778" letter-spacing=".5">Strategist</text>` : ""}
+      ${(() => { const o = i % 2 ? 78 : 0, nm = parts.slice(1).join(" "); return (i % 2 ? `<line x1="${cx}" x2="${cx}" y1="508" y2="${528 + o - 30}" stroke="#9da09d" stroke-width="2"/>` : "") + `<text x="${cx}" y="${528 + o}" text-anchor="middle" font-size="35" font-weight="700" fill="#1b1f21">${esc(parts[0])}</text>` + (parts.length > 1 ? `<text x="${cx}" y="${558 + o}" text-anchor="middle" font-size="27" fill="#3a3d3f">${esc(nm)}</text>` : "") + (r.strat ? `<text x="${cx}" y="${580 + o}" text-anchor="middle" font-size="17" fill="#747778" letter-spacing=".5">Strategist</text>` : ""); })()}
       ${done ? `<text x="${cx}" y="${ty - 28}" text-anchor="middle" font-size="16" fill="#ffd75e">★</text>` : ""}
     </g>`;
   }).join("");
@@ -128,7 +127,7 @@ function niPress(rows) {
   const vents = (x, n) => Array.from({ length: n }, (_, k) => `<rect x="${x + k * 12}" y="100" width="7" height="26" rx="2" fill="#14181a"/>`).join("");
   const unitSvg = units.map((u, gi) => `<rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="358" rx="12" fill="url(#niBody)"/><rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="4" rx="2" fill="#8a9296" fill-opacity=".6"/><rect x="${u.uL}" y="150" width="${u.uR - u.uL}" height="2" fill="#15191b"/><rect x="${u.uL}" y="420" width="${u.uR - u.uL}" height="42" fill="#1e2326"/><rect x="${u.uL}" y="452" width="${u.uR - u.uL}" height="10" fill="url(#niHazard)" fill-opacity=".85"/><text x="${gi === 0 ? (u.uL + u.uR) / 2 : u.uL + 16}" y="132" text-anchor="${gi === 0 ? "middle" : "start"}" font-size="15" font-weight="700" fill="#cfd4d6" letter-spacing="3">${esc(u.title)}</text>` + (gi > 0 ? (() => { const cc = (units[gi - 1].uR + u.uL) / 2; return `<rect x="${cc - 10}" y="150" width="20" height="260" fill="#23282b"/><rect x="${cc - 14}" y="170" width="28" height="8" fill="#6a7175"/><rect x="${cc - 14}" y="380" width="28" height="8" fill="#6a7175"/>`; })() : "")).join("");
   const feet = units.flatMap(u => [u.uL + 36, u.uR - 106]).map(x => `<rect x="${x}" y="462" width="70" height="34" fill="#23282b"/><rect x="${x - 4}" y="490" width="78" height="6" rx="2" fill="#6a7175"/>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H+16}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A printing press with one fill window for each sales rep, grouped by team" font-family="POS Gotham Book, Montserrat, system-ui, sans-serif">
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A printing press with one fill window for each sales rep, grouped by team" font-family="POS Gotham Book, Montserrat, system-ui, sans-serif">
     <defs>
       <linearGradient id="niBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626a6f"/><stop offset=".04" stop-color="#474d52"/><stop offset=".6" stop-color="#2d3236"/><stop offset="1" stop-color="#1b1f22"/></linearGradient>
       <linearGradient id="niDoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40464b"/><stop offset=".5" stop-color="#343a3e"/><stop offset="1" stop-color="#282d31"/></linearGradient>
@@ -164,7 +163,7 @@ function niPress(rows) {
     <circle cx="1140" cy="418" r="58" fill="url(#niPaper)" stroke="#a9acaa" stroke-width="2"/>${rings(1140, 418, 54, 7, 6, "#9da09d", 0.35)}<circle cx="1140" cy="418" r="16" fill="#c1c4c1"/><circle cx="1140" cy="418" r="7" fill="#6a7175"/>
     <path d="M1090 418 A50 50 0 0 0 1140 468" stroke="#009a44" stroke-width="5" fill="none" stroke-opacity=".8"/>
     <rect x="1070" y="476" width="130" height="20" fill="#3a4044"/></g>
-    <text x="${WM}" y="614" text-anchor="middle" font-size="15" fill="#5c5f60" letter-spacing=".6">Ricoh Pro VC80000, up and running December 5, 2026</text>
+    <text x="${WM}" y="${H - 10}" text-anchor="middle" font-size="16" fill="#5c5f60" letter-spacing=".6">Ricoh Pro VC80000, up and running December 5, 2026</text>
   </svg>`;
 }
 
