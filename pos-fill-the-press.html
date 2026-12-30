@@ -83,8 +83,9 @@ const me = null;
 const esc = x => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const NI_STRAT26 = { "005C0000007tFTA": 0, "005C0000003xEf9": 0, "005C0000003eriP": 0 }; // 2026 new customers by strategist, through Dec 18, shown against the 2027 goals of 10, 15 and 20
+const TIER_Y = { base: .35, t1: .55, t2: .75, t3: .95 }; // height of each mark on the tube, as a share of the tube; spread out Dec 30 2026
 function niLevel(r) {
-  const st = r.strat ? [[0, 0], [10, .70], [15, .85], [20, 1]] : [[0, 0], [r.base, .55], [r.g10, .70], [r.g15, .85], [r.g20, 1]];
+  const st = r.strat ? [[0, 0], [10, TIER_Y.t1], [15, TIER_Y.t2], [20, TIER_Y.t3]] : [[0, 0], [r.base, TIER_Y.base], [r.g10, TIER_Y.t1], [r.g15, TIER_Y.t2], [r.g20, TIER_Y.t3]];
   for (let i = 1; i < st.length; i++) if (r.cur <= st[i][0]) { const [a, x] = st[i - 1], [b, y] = st[i]; return b > a ? x + (y - x) * (r.cur - a) / (b - a) : y; }
   return 1;
 }
@@ -103,9 +104,9 @@ function niPress(rows) {
   const units = G.map(([title, ms], gi) => { const f = items.findIndex(m => m.gi === gi), l = f + ms.length - 1; return { title, uL: gi === 0 ? x0 - 100 : laneX(f) - 14, uR: laneX(l) + slot + 14 }; });
   const uEnd = units[units.length - 1].uR, W = uEnd + 96, WM = W / 2, u1L = units[0].uL;
   const lanes = items.map((r, i) => {
-    const sx = laneX(i), cx = sx + slot / 2, tx = cx - tw / 2, fh = r.blank ? 0 : niLevel(r) * th, done = !r.blank && !r.strat && r.cur >= r.g20, mine = r.id === meId;
+    const sx = laneX(i), cx = sx + slot / 2, tx = cx - tw / 2, done = !r.blank && !r.strat && r.cur >= r.g20, fh = r.blank ? 0 : done ? th : niLevel(r) * th, mine = r.id === meId;
     const parts = r.name.split(" "), dl = (i * 0.07).toFixed(2);
-    const ticks = [[.55, "#fff"], [.70, "#ffd75e"], [.85, "#ffd75e"], [1, "#ffd75e"]].map(([t, c]) => { const y = ty + th - th * t + (t === 1 ? 2 : 0); return `<line x1="${tx - 5}" x2="${tx + tw + 5}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${t === .55 ? 2 : 3}"/>`; }).join("");
+    const ticks = [[TIER_Y.base, "#fff"], [TIER_Y.t1, "#ffd75e"], [TIER_Y.t2, "#ffd75e"], [TIER_Y.t3, "#ffd75e"]].map(([t, c]) => { const y = ty + th - th * t + (t === 1 ? 2 : 0); return `<line x1="${tx - 5}" x2="${tx + tw + 5}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${t === TIER_Y.base ? 2 : 3}"/>`; }).join("");
         return `<g class="lane" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.name)}">
       <clipPath id="nic${i}"><rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="8"/></clipPath>
       <rect x="${sx + 3}" y="${ty - 22}" width="${slot - 6}" height="${th + 62}" rx="4" fill="url(#niDoor)" stroke="#12161a"/>
@@ -123,9 +124,9 @@ function niPress(rows) {
     </g>`;
   }).join("");
   const rings = (cx, cy, r0, n, step, col, op) => Array.from({ length: n }, (_, k) => `<circle cx="${cx}" cy="${cy}" r="${r0 - k * step}" fill="none" stroke="${col}" stroke-opacity="${op}"/>`).join("");
-  const tiers = [["Tier 3", 1], ["Tier 2", .85], ["Tier 1", .70]];
+  const tiers = [["Tier 3", TIER_Y.t3], ["Tier 2", TIER_Y.t2], ["Tier 1", TIER_Y.t1]];
   const scale = tiers.map(([l, t], k) => { const y = ty + th - th * t; return `<text x="${x0 - 10}" y="${y + 7}" text-anchor="end" font-size="20" font-weight="700" fill="#ffd75e">${l}</text>`; }).join("");
-  const prizes = [["$1,500", 1], ["$1,000", .85], ["$500", .70]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${u1L - 8}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${u1L - 8}" y="${ty - 30}" text-anchor="end" font-size="14" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
+  const prizes = [["$1,500", TIER_Y.t3], ["$1,000", TIER_Y.t2], ["$500", TIER_Y.t1]].map(([l, t]) => { const y = ty + th - th * t; return `<text x="${u1L - 8}" y="${y + 8}" text-anchor="end" font-size="24" font-weight="700" fill="#8a6400">${l}</text>`; }).join("") + `<text x="${u1L - 8}" y="${ty - 30}" text-anchor="end" font-size="14" font-weight="700" fill="#5c5f60" letter-spacing="2">PRIZE</text>`;
   const vents = (x, n) => Array.from({ length: n }, (_, k) => `<rect x="${x + k * 12}" y="100" width="7" height="26" rx="2" fill="#14181a"/>`).join("");
   const unitSvg = units.map((u, gi) => `<rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="358" rx="12" fill="url(#niBody)"/><rect x="${u.uL}" y="104" width="${u.uR - u.uL}" height="4" rx="2" fill="#8a9296" fill-opacity=".6"/><rect x="${u.uL}" y="150" width="${u.uR - u.uL}" height="2" fill="#15191b"/><rect x="${u.uL}" y="420" width="${u.uR - u.uL}" height="42" fill="#1e2326"/><rect x="${u.uL}" y="452" width="${u.uR - u.uL}" height="10" fill="url(#niHazard)" fill-opacity=".85"/><text x="${gi === 0 ? (u.uL + u.uR) / 2 : u.uL + 16}" y="132" text-anchor="${gi === 0 ? "middle" : "start"}" font-size="15" font-weight="700" fill="#cfd4d6" letter-spacing="3">${esc(u.title)}</text>` + (gi > 0 ? (() => { const cc = (units[gi - 1].uR + u.uL) / 2; return `<rect x="${cc - 10}" y="150" width="20" height="260" fill="#23282b"/><rect x="${cc - 14}" y="170" width="28" height="8" fill="#6a7175"/><rect x="${cc - 14}" y="380" width="28" height="8" fill="#6a7175"/>`; })() : "")).join("");
   const feet = units.flatMap(u => [u.uL + 36, u.uR - 106]).map(x => `<rect x="${x}" y="462" width="70" height="34" fill="#23282b"/><rect x="${x - 4}" y="490" width="78" height="6" rx="2" fill="#6a7175"/>`).join("");
